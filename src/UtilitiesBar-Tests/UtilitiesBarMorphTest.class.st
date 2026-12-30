@@ -681,6 +681,15 @@ UtilitiesBarMorphTest >> testSettingsAreHiddenByDefault [
 	self deny: bar isShowingSettings
 ]
 
+{ #category : 'tests' }
+UtilitiesBarMorphTest >> testSettingsCanBeBuilt [
+	"The settings are built when an image starts, so an error in them can block it. SettingsBuilder replaces SettingTreeBuilder since Pharo 15."
+
+	| builderClass |
+	builderClass := self class environment at: #SettingsBuilder ifAbsent: [ self class environment at: #SettingTreeBuilder ].
+	builderClass new buildPragma: (UtilitiesBarMorph class >> #utilitiesBarSettingsOn:) pragmas first
+]
+
 { #category : 'tests - panels' }
 UtilitiesBarMorphTest >> testSettingsStayDisplayedWhenUtilitiesChange [
 

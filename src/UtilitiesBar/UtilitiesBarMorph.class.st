@@ -181,12 +181,10 @@ UtilitiesBarMorph class >> utilitiesBarSettingsOn: aBuilder [
 				(aBuilder setting: #showUtilitiesBar)
 					target: self;
 					label: 'Show utilities bar';
-					defaultValue: true;
 					description: 'Whether the utilities bar should be shown or not.'.
 				(aBuilder pickOne: #edge)
 					target: self;
 					label: 'Edge';
-					defaultValue: #right;
 					domainValues: {
 							('Right' -> #right).
 							('Left' -> #left) };
@@ -194,7 +192,6 @@ UtilitiesBarMorph class >> utilitiesBarSettingsOn: aBuilder [
 				(aBuilder setting: #contentWidth)
 					target: self;
 					label: 'Panel width';
-					defaultValue: 400;
 					description: 'The width in pixels of the panel displaying the selected utility. It can also be changed by dragging the inner edge of the panel.' ]
 ]
 
